@@ -1,5 +1,40 @@
 # Changelog
 
+## 1.2.1
+
+Updates of the dependencies with a security advisory. The code of the library is not changed.
+
+### Security
+
+- The packages below are updated to the version which fixes their advisory, in `yarn.lock` and without a change
+  to a version range in any `package.json`. They are reached by the development tools (jest, eslint, webpack and the
+  dev server of the showcase), not by the code of the library.
+  - `http-proxy-middleware` 4.2.2, from the dev server of the showcase:
+    [GHSA-hvp5-3mrg-q5hg](https://github.com/advisories/GHSA-hvp5-3mrg-q5hg) (high, a crash of the proxy by an
+    `Upgrade` request when `ws` is on) and [GHSA-vp89-2qrg-8fwc](https://github.com/advisories/GHSA-vp89-2qrg-8fwc)
+    (medium, a second request smuggled when `fixRequestBody` runs before the body arrives). The dev server of the
+    showcase has no proxy.
+  - `cross-spawn` 7.1.2: [GHSA-m6qr-m48x-3xhh](https://github.com/advisories/GHSA-m6qr-m48x-3xhh) (high, argument
+    injection on Windows).
+  - `minimatch` 11.0.10: [GHSA-g3hv-75wg-m249](https://github.com/advisories/GHSA-g3hv-75wg-m249) (medium) and
+    [GHSA-3924-r96c-gp9w](https://github.com/advisories/GHSA-3924-r96c-gp9w) (low, a key of the prototype goes
+    round the weighting of the cache keys).
+  - `ws` 8.23.1 ([advisory 1251030](https://www.npmjs.com/advisories/1251030), high, memory exhaustion by the
+    automatic pong responses) and `terser` 5.51.4 ([advisory 1251040](https://www.npmjs.com/advisories/1251040),
+    moderate, the sources of the input leak through the source map).
+- The library depends on `csstype` and `fabric` only. An application gets `ws` through `fabric` and its optional
+  `jsdom`, which allow `ws` 8.23.0 and later, so the version is the one of the lockfile of the application, and
+  `yarn upgrade ws` (or `npm update ws`) brings it to a fixed one.
+
+### Packaging and tooling
+
+- `resolutions` in the `package.json` of the repository keep `glob` at `^14.0.2` and `minimatch` at `^11.0.1` for
+  the whole tree, as `jest` and its coverage tool still depend on `glob` 13. They can go when `jest` depends on
+  `glob` 14.
+- `.github/dependabot.yml`: Dependabot opens a pull request each week for the npm packages (the workspaces share the
+  lockfile of the root) and for the GitHub Actions. The minor and patch updates of the dependencies are in one pull
+  request, those of the development dependencies in another, and a major update has its own.
+
 ## 1.2.0 (2026-11-22)
 
 The bucket fill tool, group and ungroup, strokes of a pen as wide as the pressure on it, the export at the resolution of the background image, panels of the showcase which can be moved, and fixes to undo and redo of a move.
