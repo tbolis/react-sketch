@@ -34,6 +34,8 @@ Updates of the dependencies with a security advisory. The code of the library is
 - `.github/dependabot.yml`: Dependabot opens a pull request each week for the npm packages (the workspaces share the
   lockfile of the root) and for the GitHub Actions. The minor and patch updates of the dependencies are in one pull
   request, those of the development dependencies in another, and a major update has its own.
+- The `csstype` dependency of the library is `^3.2.4` (it was `^3.2.3`), a patch update of the types of the `style`
+  property. The other dependency of the library, `fabric`, is not changed.
 
 ## 1.2.0 (2026-11-22)
 
