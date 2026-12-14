@@ -30,7 +30,7 @@
     "source-map-loader": "^5.0.0",
     "style-loader": "^4.0.0",
     "ts-loader": "^9.6.2",
-    "webpack-dev-server": "^6.1.0"
+    "webpack-dev-server": "^6.2.1"
   },
   "dependencies": {
     "@emotion/react": "^11.14.0",
