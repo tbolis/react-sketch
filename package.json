@@ -28,19 +28,19 @@
     "prepare": "husky"
   },
   "devDependencies": {
-    "@eslint-react/eslint-plugin": "^5.30.8",
+    "@eslint-react/eslint-plugin": "^5.30.9",
     "@eslint/js": "^10.0.1",
-    "eslint": "^10.16.0",
-    "eslint-config-prettier": "^10.1.9",
+    "eslint": "^10.17.0",
+    "eslint-config-prettier": "^10.2.0",
     "eslint-plugin-react-hooks": "^7.1.1",
     "globals": "^17.15.0",
     "husky": "^9.1.7",
-    "lint-staged": "^17.6.3",
-    "prettier": "^3.10.2",
+    "lint-staged": "^17.7.0",
+    "prettier": "^3.10.3",
     "typescript": "^6.0.3",
-    "typescript-eslint": "^8.72.0",
-    "webpack": "^5.113.0",
-    "webpack-cli": "^7.3.1"
+    "typescript-eslint": "^8.76.0",
+    "webpack": "^5.114.0",
+    "webpack-cli": "^7.3.3"
   },
   "lint-staged": {
     "*.{ts,tsx}": [
